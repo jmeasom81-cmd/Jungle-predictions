@@ -2,8 +2,8 @@ const { Pool } = require('pg');
 const { randomUUID, randomBytes, createHash, timingSafeEqual } = require('node:crypto');
 let pool;
 // One-time, authenticated player-specific deadline exception for tonight only.
-const BELLA_EXTENSION_END = '2026-11-22T21:10:00.000Z';
-const BELLA_EXTENSION_ROUNDS = new Set(['daily-2026-11-22','winner-2026-11-22','next-camp-leader-after-wayne-2026']);
+const BELLA_EXTENSION_END = '2026-11-30T21:16:00.000Z';
+const BELLA_EXTENSION_ROUNDS = new Set(['daily-2026-11-30','winner-2026-11-30','first-regular-elimination-2026','next-camp-leader-after-ricky-2026']);
 const bellaRound = (player,roundKey) => player?.display_name?.toLowerCase() === 'bella' && BELLA_EXTENSION_ROUNDS.has(roundKey);
 const hash = v => createHash('sha256').update(v).digest('hex');
 const equal = (a,b) => typeof a==='string' && typeof b==='string' && timingSafeEqual(Buffer.from(hash(a)),Buffer.from(hash(b)));
