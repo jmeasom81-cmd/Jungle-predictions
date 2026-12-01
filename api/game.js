@@ -3,7 +3,7 @@ const { randomUUID, randomBytes, createHash, timingSafeEqual } = require('node:c
 let pool;
 // One-time, authenticated player-specific deadline exception for tonight only.
 const LATE_EXTENSION_END = '2026-12-01T21:05:00.000Z';
-const LATE_EXTENSION_ROUNDS = new Set(['daily-2026-12-01','winner-2026-12-01']);
+const LATE_EXTENSION_ROUNDS = new Set(['daily-2026-12-01','winner-2026-12-01','next-elimination-after-leomie-2026']);
 const LATE_EXTENSION_PLAYERS = new Set(['bella','james','gman44','imogen','suzanne']);
 const lateRound = (player,roundKey) => LATE_EXTENSION_PLAYERS.has(player?.display_name?.toLowerCase()) && LATE_EXTENSION_ROUNDS.has(roundKey);
 const hash = v => createHash('sha256').update(v).digest('hex');
