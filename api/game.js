@@ -2,9 +2,9 @@ const { Pool } = require('pg');
 const { randomUUID, randomBytes, createHash, timingSafeEqual } = require('node:crypto');
 let pool;
 // One-time, authenticated player-specific deadline exception for tonight only.
-const LATE_EXTENSION_END = '2026-12-01T21:05:00.000Z';
-const LATE_EXTENSION_ROUNDS = new Set(['daily-2026-12-01','winner-2026-12-01','next-elimination-after-leomie-2026']);
-const LATE_EXTENSION_PLAYERS = new Set(['bella','james','gman44','imogen','suzanne']);
+const LATE_EXTENSION_END = '2026-12-03T21:36:30.000Z';
+const LATE_EXTENSION_ROUNDS = new Set(['daily-2026-12-03','winner-2026-12-03','next-elimination-after-jack-2026']);
+const LATE_EXTENSION_PLAYERS = new Set(['james']);
 const lateRound = (player,roundKey) => LATE_EXTENSION_PLAYERS.has(player?.display_name?.toLowerCase()) && LATE_EXTENSION_ROUNDS.has(roundKey);
 const hash = v => createHash('sha256').update(v).digest('hex');
 const equal = (a,b) => typeof a==='string' && typeof b==='string' && timingSafeEqual(Buffer.from(hash(a)),Buffer.from(hash(b)));
